@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - 360Developers</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --clr-dark: #0a0a14;
+      --clr-darker: #050510;
+      --clr-light: #f5f5ff;
+      --clr-primary: #8A2BE2;
+      --clr-primary-light: #9b45f0;
+      --clr-primary-dark: #6a1cb9;
+      --clr-accent: #00D4AA;
+      --clr-accent-dark: #00b894;
+      --clr-surface: rgba(30, 30, 50, 0.7);
+      --clr-surface-light: rgba(50, 50, 70, 0.6);
+      --clr-surface-dark: rgba(20, 20, 35, 0.8);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, var(--clr-darker), var(--clr-dark));
+      color: var(--clr-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .contact-container {
+      width: 90vw;
+      max-width: 1200px;
+      min-height: 85vh;
+      position: relative;
+      background: var(--clr-surface-dark);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--clr-surface-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.15;
+      background: radial-gradient(circle at 20% 30%, var(--clr-primary), transparent 30%),
+        radial-gradient(circle at 80% 70%, var(--clr-accent), transparent 30%);
+    }
+
+    .floating-particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-primary-light), var(--clr-accent));
+      opacity: 0.3;
+    }
+
+    .contact-info {
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(10, 10, 20, 0.5);
+      position: relative;
+    }
+
+    .contact-form {
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--clr-surface-dark);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      color: var(--clr-light);
+      font-size: 18px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .back-btn:hover {
+      color: var(--clr-primary-light);
+    }
+
+    .contact-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--clr-light) 30%, var(--clr-primary-light) 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .contact-subheading {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .info-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+    }
+
+    .info-content h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .info-content p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--clr-surface);
+      color: var(--clr-light);
+      font-size: 20px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .social-link:hover {
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+      transform: translateY(-5px);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--clr-light);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--clr-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--clr-primary);
+      box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      padding: 18px 35px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+      color: white;
+      box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(138, 43, 226, 0.5);
+    }
+
+    .floating-shapes {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      filter: blur(2px);
+    }
+
+    .circle {
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-accent));
+      width: 200px;
+      height: 200px;
+      top: -50px;
+      right: -50px;
+    }
+
+    .circle-2 {
+      background: linear-gradient(135deg, var(--clr-accent), var(--clr-primary));
+      width: 150px;
+      height: 150px;
+      bottom: 50px;
+      left: -50px;
+    }
+
+    @media (max-width: 968px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info,
+      .contact-form {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .contact-heading {
+        font-size: 2.2rem;
+      }
+
+      .info-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contact-container">
+    <a href="./index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="contact-bg"></div>
+
+    <div class="floating-particles" id="particles"></div>
+
+    <div class="floating-shapes">
+      <div class="shape circle"></div>
+      <div class="shape circle-2"></div>
+    </div>
+
+    <div class="contact-info">
+      <h1 class="contact-heading">Get in Touch</h1>
+      <p class="contact-subheading">Have a project in mind or want to discuss how we can help your business? Reach out
+        to us—we'd love to hear from you.</p>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="info-content">
+          <h3>Our Location</h3>
+          <p>123 Innovation Drive, Tech City, TC 10101</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="fas fa-phone"></i>
+        </div>
+        <div class="info-content">
+          <h3>Phone Number</h3>
+          <p>+1 (555) 123-4567</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="info-content">
+          <h3>Email Address</h3>
+          <p>hello@360developers.com</p>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject" class="form-label">Subject</label>
+          <input type="text" id="subject" class="form-input" placeholder="What is this regarding?">
+        </div>
+
+        <div class="form-group">
+          <label for="message" class="form-label">Your Message</label>
+          <textarea id="message" class="form-textarea" placeholder="Tell us about your project..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Wait for the DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function () {
+      // Create particles
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+
+        const size = Math.random() * 8 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+
+        particlesContainer.appendChild(particle);
+
+        // Animate particles with GSAP
+        gsap.to(particle, {
+          x: `+=${Math.random() * 100 - 50}`,
+          y: `+=${Math.random() * 100 - 50}`,
+          duration: Math.random() * 10 + 10,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
+        });
+      }
+
+      // Set up the main timeline
+      const contactTl = gsap.timeline();
+
+      // Animate the container entrance
+      contactTl.from('.contact-container', {
+        duration: 1.2,
+        y: 80,
+        opacity: 0,
+        scale: 0.95,
+        ease: "power3.out"
+      });
+
+      // Animate the back button
+      contactTl.to('.back-btn', {
+        duration: 0.8,
+        y: -20,
+        opacity: 1,
+        ease: "power3.out"
+      }, "-=0.8");
+
+      // Animate the heading
+      contactTl.to('.contact-heading', {
+        duration: 1,
+        y: 0,
+        opacity: 1,
+        ease: "power3.out"
+      }, "-=0.6");
+
+      // Animate the subheading
+      contactTl.to('.contact-subheading', {
+        duration: 0.8,
+        y: 0,
+        opacity: 1,
+        ease: "power3.out"
+      }, "-=0.7");
+
+      // Animate info items
+      contactTl.to('.info-item', {
+        duration: 0.8,
+        x: 0,
+        opacity: 1,
+        stagger: 0.15,
+        ease: "power3.out"
+      }, "-=0.5");
+
+      // Animate social links
+      contactTl.to('.social-link', {
+        duration: 0.6,
+        y: 0,
+        opacity: 1,
+        stagger: 0.1,
+        ease: "power3.out"
+      }, "-=0.4");
+
+      // Animate form elements
+      contactTl.to('.form-group', {
+        duration: 0.7,
+        y: 0,
+        opacity: 1,
+        stagger: 0.1,
+        ease: "power3.out"
+      }, "-=0.3");
+
+      // Animate submit button
+      contactTl.to('.submit-btn', {
+        duration: 0.8,
+        y: 0,
+        opacity: 1,
+        ease: "power3.out"
+      }, "-=0.4");
+
+      // Form submission handling
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const submitBtn = this.querySelector('.submit-btn');
+          const originalText = submitBtn.innerHTML;
+
+          // Show loading state
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+          submitBtn.disabled = true;
+
+          // Simulate form submission
+          setTimeout(() => {
+            // Show success message
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+            submitBtn.style.background = 'linear-gradient(135deg, var(--clr-accent), var(--clr-accent-dark))';
+
+            // Reset form
+            setTimeout(() => {
+              contactForm.reset();
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              submitBtn.style.background = 'linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark))';
+            }, 2000);
+          }, 1500);
+        });
+      }
+
+      // Input focus effects
+      const formInputs = document.querySelectorAll('.form-input, .form-textarea');
+      formInputs.forEach(input => {
+        input.addEventListener('focus', () => {
+          gsap.to(input, {
+            boxShadow: '0 0 0 2px rgba(138, 43, 226, 0.3)',
+            duration: 0.3
+          });
+        });
+
+        input.addEventListener('blur', () => {
+          gsap.to(input, {
+            boxShadow: 'none',
+            duration: 0.3
+          });
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
